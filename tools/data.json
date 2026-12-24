@@ -47,63 +47,6 @@
       "files": 13
     }
   ],
-  "repo_count": 8,
-  "languages": [
-    [
-      "TypeScript",
-      370068
-    ],
-    [
-      "Python",
-      107682
-    ],
-    [
-      "JavaScript",
-      89115
-    ],
-    [
-      "Gherkin",
-      15208
-    ],
-    [
-      "HTML",
-      389
-    ],
-    [
-      "CSS",
-      59
-    ]
-  ],
-  "tiles": [
-    {
-      "value": "147",
-      "label": [
-        "automated tests aimed at",
-        "three live products"
-      ]
-    },
-    {
-      "value": "135",
-      "label": [
-        "passed on the last live run,",
-        "24 December 2026"
-      ]
-    },
-    {
-      "value": "0",
-      "label": [
-        "failed. 12 skipped, and",
-        "each one says why"
-      ]
-    },
-    {
-      "value": "3/3",
-      "label": [
-        "live sites where the first",
-        "run caught a real change"
-      ]
-    }
-  ],
   "hero_tags": [
     "ROOT CAUSE",
     "REVERSE ENGINEERING",
@@ -260,5 +203,168 @@
         "if it ever returns"
       ]
     }
-  ]
+  ],
+  "counters": [
+    {
+      "value": "2,937+",
+      "label": "AUTOMATED TESTS",
+      "glyph": "flask"
+    },
+    {
+      "value": "4,396+",
+      "label": "COMMITS",
+      "glyph": "commit"
+    },
+    {
+      "value": "1,149+",
+      "label": "PULL REQUESTS",
+      "glyph": "pr"
+    }
+  ],
+  "counters_note": "Career totals across client work. Most of that code is private. The public slice is further down.",
+  "facts": [
+    {
+      "value": "8+",
+      "label": "years in QA"
+    },
+    {
+      "value": "15+",
+      "label": "AI SaaS products"
+    },
+    {
+      "value": "9",
+      "label": "gates per release"
+    },
+    {
+      "value": "3",
+      "label": "live products, open suites"
+    }
+  ],
+  "arsenal": [
+    {
+      "label": "LANGUAGES + AUTOMATION",
+      "icons": [
+        "typescript",
+        "javascript",
+        "python",
+        "playwright",
+        "selenium",
+        "cypress",
+        "pytest",
+        "cucumber"
+      ]
+    },
+    {
+      "label": "API, DATA + MOBILE",
+      "icons": [
+        "postman",
+        "postgresql",
+        "supabase",
+        "mysql",
+        "appium",
+        "browserstack",
+        "android",
+        "apple"
+      ]
+    },
+    {
+      "label": "LOAD, SECURITY + CODE QUALITY",
+      "icons": [
+        "k6",
+        "apachejmeter",
+        "grafana",
+        "burpsuite",
+        "zap",
+        "sonarqubeserver",
+        "eslint",
+        "googlechrome"
+      ]
+    },
+    {
+      "label": "CI, AI + THE STACK I TEST",
+      "icons": [
+        "githubactions",
+        "docker",
+        "git",
+        "slack",
+        "clickup",
+        "claude",
+        "react",
+        "vite"
+      ]
+    }
+  ],
+  "glyph_tiles": {
+    "browserstack": [
+      "devices",
+      "BrowserStack"
+    ]
+  },
+  "short_names": {
+    "Chrome DevTools": "DevTools"
+  },
+  "attack": [
+    {
+      "name": "BROKEN ACCESS",
+      "line": "Swap ids across tenants and roles"
+    },
+    {
+      "name": "SESSIONS",
+      "line": "Expired and revoked tokens"
+    },
+    {
+      "name": "ROW-LEVEL SECURITY",
+      "line": "Count the rows each user gets"
+    },
+    {
+      "name": "WAYS AROUND IT",
+      "line": "Views, functions, storage, realtime"
+    },
+    {
+      "name": "DATA LEAKS",
+      "line": "Logs, reports and error bodies"
+    },
+    {
+      "name": "TAMPERING",
+      "line": "Intercept, change, replay"
+    }
+  ],
+  "attack_tools": [
+    "Burp Suite",
+    "OWASP ZAP",
+    "Postman",
+    "Playwright API"
+  ],
+  "load_test": [
+    {
+      "value": "100",
+      "label": "uploads in one run"
+    },
+    {
+      "value": "10",
+      "label": "at the same time"
+    },
+    {
+      "value": "0",
+      "label": "failures allowed"
+    },
+    {
+      "value": "< 2,000 ms",
+      "label": "p95 limit by default"
+    }
+  ],
+  "load_tools": [
+    "k6",
+    "JMeter",
+    "Grafana",
+    "p95 budgets in the suite"
+  ],
+  "tints": {
+    "mysql": "#6fa8d6",
+    "apachejmeter": "#ff5d62",
+    "eslint": "#8f7dff",
+    "zap": "#4d9fe6",
+    "sonarqubeserver": "#4e9bcd",
+    "python": "#5a9fd4"
+  }
 }

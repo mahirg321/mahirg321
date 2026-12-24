@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 316" width="880" height="316" role="img" aria-label="Security targets: Broken Access (Swap ids across tenants and roles); Sessions (Expired and revoked tokens); Row-Level Security (Count the rows each user gets); Ways Around It (Views, functions, storage, realtime); Data Leaks (Logs, reports and error bodies); Tampering (Intercept, change, replay). Tools: Burp Suite, OWASP ZAP, Postman, Playwright API.">
+<title>Security targets: Broken Access (Swap ids across tenants and roles); Sessions (Expired and revoked tokens); Row-Level Security (Count the rows each user gets); Ways Around It (Views, functions, storage, realtime); Data Leaks (Logs, reports and error bodies); Tampering (Intercept, change, replay). Tools: Burp Suite, OWASP ZAP, Postman, Playwright API.</title>
+<defs></defs>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}.m{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}@media (prefers-reduced-motion: no-preference){.t{animation:lock 4.8s ease-in-out infinite}.t1{animation-delay:0.0s}.t2{animation-delay:0.8s}.t3{animation-delay:1.6s}.t4{animation-delay:2.4s}.t5{animation-delay:3.2s}.t6{animation-delay:4.0s}@keyframes lock{0%,100%{opacity:1}50%{opacity:.35}}}</style>
+<rect x="0.5" y="0.5" width="879" height="315" rx="14" fill="#0b1220" stroke="#1d2a45"/>
+<text class="m" x="28" y="34" font-size="11" font-weight="700" fill="#22e3ff" text-anchor="start" letter-spacing="2.2">SECURITY</text>
+<text x="28" y="64" font-size="22" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="-0.2">I ATTACK IT FIRST.</text>
+<text x="28" y="85" font-size="12.5" font-weight="400" fill="#93a4c3" text-anchor="start">A hidden button is not a permission.</text>
+<rect x="28.0" y="104" width="265.3" height="66" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<g class="t t1"><path transform="translate(44.0 123.0) scale(1.167)" d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0z M12 1v4 M12 19v4 M1 12h4 M19 12h4" fill="none" stroke="#ff4fa3" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="86.0" y="133" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.5">BROKEN ACCESS</text>
+<text x="86.0" y="151" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">Swap ids across tenants and roles</text>
+<rect x="307.3" y="104" width="265.3" height="66" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<g class="t t2"><path transform="translate(323.3 123.0) scale(1.167)" d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0z M12 1v4 M12 19v4 M1 12h4 M19 12h4" fill="none" stroke="#ff4fa3" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="365.3" y="133" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.5">SESSIONS</text>
+<text x="365.3" y="151" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">Expired and revoked tokens</text>
+<rect x="586.7" y="104" width="265.3" height="66" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<g class="t t3"><path transform="translate(602.7 123.0) scale(1.167)" d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0z M12 1v4 M12 19v4 M1 12h4 M19 12h4" fill="none" stroke="#ff4fa3" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="644.7" y="133" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.5">ROW-LEVEL SECURITY</text>
+<text x="644.7" y="151" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">Count the rows each user gets</text>
+<rect x="28.0" y="184" width="265.3" height="66" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<g class="t t4"><path transform="translate(44.0 203.0) scale(1.167)" d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0z M12 1v4 M12 19v4 M1 12h4 M19 12h4" fill="none" stroke="#ff4fa3" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="86.0" y="213" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.5">WAYS AROUND IT</text>
+<text x="86.0" y="231" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">Views, functions, storage, realtime</text>
+<rect x="307.3" y="184" width="265.3" height="66" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<g class="t t5"><path transform="translate(323.3 203.0) scale(1.167)" d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0z M12 1v4 M12 19v4 M1 12h4 M19 12h4" fill="none" stroke="#ff4fa3" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="365.3" y="213" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.5">DATA LEAKS</text>
+<text x="365.3" y="231" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">Logs, reports and error bodies</text>
+<rect x="586.7" y="184" width="265.3" height="66" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<g class="t t6"><path transform="translate(602.7 203.0) scale(1.167)" d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0z M12 1v4 M12 19v4 M1 12h4 M19 12h4" fill="none" stroke="#ff4fa3" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="644.7" y="213" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.5">TAMPERING</text>
+<text x="644.7" y="231" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">Intercept, change, replay</text>
+<text class="m" x="28" y="282.5" font-size="10.5" font-weight="700" fill="#5d6f90" text-anchor="start" letter-spacing="1.8">WEAPONS</text>
+<rect x="104.0" y="268.0" width="80.0" height="20" rx="5" fill="#ff4fa3" fill-opacity="0.08" stroke="#ff4fa3" stroke-opacity="0.55"/><text class="m" x="112.0" y="281.8" font-size="10.5" font-weight="500" fill="#eaf2ff" text-anchor="start">Burp Suite</text>
+<rect x="190.1" y="268.0" width="73.6" height="20" rx="5" fill="#ff4fa3" fill-opacity="0.08" stroke="#ff4fa3" stroke-opacity="0.55"/><text class="m" x="198.1" y="281.8" font-size="10.5" font-weight="500" fill="#eaf2ff" text-anchor="start">OWASP ZAP</text>
+<rect x="269.7" y="268.0" width="60.8" height="20" rx="5" fill="#ff4fa3" fill-opacity="0.08" stroke="#ff4fa3" stroke-opacity="0.55"/><text class="m" x="277.7" y="281.8" font-size="10.5" font-weight="500" fill="#eaf2ff" text-anchor="start">Postman</text>
+<rect x="336.5" y="268.0" width="105.7" height="20" rx="5" fill="#ff4fa3" fill-opacity="0.08" stroke="#ff4fa3" stroke-opacity="0.55"/><text class="m" x="344.5" y="281.8" font-size="10.5" font-weight="500" fill="#eaf2ff" text-anchor="start">Playwright API</text>
+</svg>

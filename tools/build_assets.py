@@ -2,16 +2,18 @@
 
 usage: build_assets.py <data.json> <out_dir>
 
-data.json holds the real numbers (test counts per suite and area, the last live
-run, bytes per language) and the gates of the pipeline with their tools. The
-page has one look in both GitHub themes: a dark console. Chart colours are the
-five categorical slots checked against that dark card.
+data.json holds the numbers and the lists the graphics are drawn from.
+icons.json, next to it, holds the brand icons (Simple Icons, 24x24 paths).
+The page has one look in both GitHub themes: a dark console. Chart colours are
+the five categorical slots checked against that dark card.
 """
 import json
+import os
 import sys
 from html import escape as esc
 
 DATA = json.load(open(sys.argv[1], encoding="utf-8"))
+ICONS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "icons.json"), encoding="utf-8"))
 OUT = sys.argv[2].rstrip("/")
 
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
@@ -35,6 +37,40 @@ def svg(height, body, title, style="", defs=""):
 def text(x, y, s, size, fill, weight=400, anchor="start", extra="", mono=False):
     return '<text%s x="%s" y="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s"%s>%s</text>' % (
         ' class="m"' if mono else "", x, y, size, weight, fill, anchor, (" " + extra) if extra else "", esc(s))
+
+
+# Line glyphs of my own for things that have no brand icon. 24x24, drawn as strokes.
+GLYPHS = {
+    "flask": "M9 3h6 M10 3v6l-5.2 9.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 9V3 M7.6 15h8.8",
+    "commit": "M2 12h6 M16 12h6 M16 12a4 4 0 1 1-8 0a4 4 0 0 1 8 0z",
+    "pr": "M6 7.3v9.4 M8.3 5a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 0 1 4.6 0z M8.3 19a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 0 1 4.6 0z M20.3 19a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 0 1 4.6 0z M18 16.7V10a3 3 0 0 0-3-3h-3.5 M14 4.2L11.2 7L14 9.8",
+    "devices": "M3 5h12v8.5H3z M6.5 17h5 M9 13.5V17 M17.5 9h4v10.5h-4z",
+    "target": "M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0z M12 1v4 M12 19v4 M1 12h4 M19 12h4",
+}
+
+
+def luminance(hex_):
+    def chan(v):
+        v /= 255.0
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
+    return 0.2126 * chan(r) + 0.7152 * chan(g) + 0.0722 * chan(b)
+
+
+def readable(hex_, surface):
+    """The brand colour when it stands out on the surface, otherwise the text colour."""
+    a, b = luminance(hex_), luminance(surface)
+    return hex_ if (max(a, b) + 0.05) / (min(a, b) + 0.05) >= 3 else INK
+
+
+def glyph(name, x, y, size, colour, width=1.7):
+    return '<path transform="translate(%.1f %.1f) scale(%.3f)" d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round" stroke-linejoin="round"/>' % (
+        x, y, size / 24.0, GLYPHS[name], colour, width)
+
+
+def brand(slug, x, y, size, surface):
+    icon = ICONS[slug]
+    return '<path transform="translate(%.1f %.1f) scale(%.3f)" d="%s" fill="%s"/>' % (x, y, size / 24.0, icon["d"], DATA.get("tints", {}).get(slug) or readable(icon["hex"], surface))
 
 
 def panel(height):
@@ -125,22 +161,131 @@ def hero():
     return svg(H, "\n".join(out), "Mahir Galoriya, Lead QA Engineer. I break systems before production does. Developer turned system breaker: root cause analysis, reverse engineering, security and performance testing, automation and CI release gates.", style, defs)
 
 
-# ------------------------------------------------------------------ scoreboard
-def scoreboard():
-    H = 128
-    tiles = DATA["tiles"]
+# ----------------------------------------------------------------------- stats
+def stats():
+    big, small = DATA["counters"], DATA["facts"]
     gap = 14
-    tw = (W - gap * (len(tiles) - 1)) / len(tiles)
-    colours = (CYAN, LIME, PINK, AMBER)
+    bw, bh = (W - gap * (len(big) - 1)) / len(big), 138
+    colours = (CYAN, LIME, PINK)
+    style = ("@media (prefers-reduced-motion: no-preference){.bar{animation:glow 3.2s ease-in-out infinite}"
+             ".bar2{animation-delay:.5s}.bar3{animation-delay:1s}@keyframes glow{0%,100%{opacity:1}50%{opacity:.4}}}")
     out = []
-    for i, tile in enumerate(tiles):
-        x = i * (tw + gap)
-        out.append('<rect x="%.1f" y="0.5" width="%.1f" height="%d" rx="12" fill="%s" stroke="%s"/>' % (x + 0.5, tw - 1, H - 1, PANEL, LINE))
-        out.append('<rect x="%.1f" y="0.5" width="%.1f" height="3" rx="1.5" fill="%s"/>' % (x + 18, tw - 36, colours[i % 4]))
-        out.append(text(x + 18, 56, tile["value"], 38, colours[i % 4], 800, extra='letter-spacing="-0.5"'))
-        out.append(text(x + 18, 84, tile["label"][0], 12.5, SOFT))
-        out.append(text(x + 18, 102, tile["label"][1], 12.5, SOFT))
-    return svg(H, "\n".join(out), "Scoreboard: " + "; ".join("%s %s %s" % (x["value"], x["label"][0], x["label"][1]) for x in tiles))
+    for i, c in enumerate(big):
+        x, col = i * (bw + gap), colours[i % 3]
+        out.append('<rect x="%.1f" y="0.5" width="%.1f" height="%d" rx="14" fill="%s" stroke="%s"/>' % (x + 0.5, bw - 1, bh - 1, PANEL, LINE))
+        out.append('<rect class="bar bar%d" x="%.1f" y="0.5" width="%.1f" height="3" rx="1.5" fill="%s"/>' % (i + 1, x + 22, bw - 44, col))
+        out.append('<rect x="%.1f" y="24" width="40" height="40" rx="10" fill="%s" fill-opacity="0.1" stroke="%s" stroke-opacity="0.5"/>' % (x + 22, col, col))
+        out.append(glyph(c["glyph"], x + 30, 32, 24, col))
+        out.append(text("%.1f" % (x + 74), 49, c["label"], 11.5, SOFT, 700, extra='letter-spacing="1.8"', mono=True))
+        out.append(text("%.1f" % (x + 22), 116, c["value"], 46, col, 800, extra='letter-spacing="-1.2"'))
+    sy, sh = bh + gap, 54
+    sw = (W - gap * (len(small) - 1)) / len(small)
+    for i, f in enumerate(small):
+        x = i * (sw + gap)
+        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="12" fill="%s" stroke="%s"/>' % (x + 0.5, sy + 0.5, sw - 1, sh - 1, PANEL, LINE))
+        out.append(text("%.1f" % (x + 18), sy + 34, f["value"], 21, INK, 800))
+        out.append(text("%.1f" % (x + 18 + len(f["value"]) * 13.2 + 8), sy + 33, f["label"], 12, SOFT))
+    H = sy + sh + 30
+    out.append(text(W / 2, H - 8, DATA["counters_note"], 11.5, DIM, anchor="middle"))
+    return svg(H, "\n".join(out), "; ".join("%s %s" % (c["value"], c["label"].lower()) for c in big) + ". "
+               + "; ".join("%s %s" % (f["value"], f["label"]) for f in small) + ". " + DATA["counters_note"], style)
+
+
+# --------------------------------------------------------------------- arsenal
+def arsenal():
+    rows = DATA["arsenal"]
+    cols, gap, x0, y0 = 8, 8, 28, 104
+    tw, th, label_h, row_gap = (W - 2 * x0 - gap * (cols - 1)) / cols, 78, 20, 14
+    H = y0 + len(rows) * (label_h + th + row_gap) - row_gap + 26
+    accents = (CYAN, LIME, PINK, AMBER)
+    out = [panel(H), eyebrow("ARSENAL")]
+    out.append(text(28, 64, "THE TOOLS I BREAK THINGS WITH.", 22, INK, 800, extra='letter-spacing="-0.2"'))
+    out.append(text(28, 85, "Every one of them earns its place in the pipeline below.", 12.5, SOFT))
+    for r, row in enumerate(rows):
+        y = y0 + r * (label_h + th + row_gap)
+        a = accents[r % len(accents)]
+        out.append('<rect x="%d" y="%.1f" width="3" height="10" rx="1.5" fill="%s"/>' % (x0, y + 1, a))
+        out.append(text(x0 + 10, y + 10, row["label"], 10.5, SOFT, 700, extra='letter-spacing="1.8"', mono=True))
+        for c, item in enumerate(row["icons"]):
+            x, ty = x0 + c * (tw + gap), y + label_h
+            out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%d" rx="10" fill="%s" stroke="%s"/>' % (x, ty, tw, th, CARD, LINE))
+            if item in ICONS:
+                out.append(brand(item, x + tw / 2 - 15, ty + 13, 30, CARD))
+                name = ICONS[item]["name"]
+            else:
+                g, name = DATA["glyph_tiles"][item]
+                out.append(glyph(g, x + tw / 2 - 15, ty + 13, 30, INK, 1.5))
+            name = DATA.get("short_names", {}).get(name, name)
+            out.append(text("%.1f" % (x + tw / 2), "%.1f" % (ty + 64), name, 11, INK, 600, anchor="middle"))
+    names = []
+    for row in rows:
+        names.append("%s: %s" % (row["label"].title(), ", ".join(ICONS[i]["name"] if i in ICONS else DATA["glyph_tiles"][i][1] for i in row["icons"])))
+    return svg(H, "\n".join(out), "Tools. " + ". ".join(names))
+
+
+# -------------------------------------------------------------------- security
+def security():
+    targets = DATA["attack"]
+    cols, gap, x0, y0 = 3, 14, 28, 104
+    tw, th = (W - 2 * x0 - gap * (cols - 1)) / cols, 66
+    rows = (len(targets) + cols - 1) // cols
+    chips_y = y0 + rows * th + (rows - 1) * gap + 18
+    H = chips_y + 22 + 26
+    style = ("@media (prefers-reduced-motion: no-preference){.t{animation:lock 4.8s ease-in-out infinite}%s"
+             "@keyframes lock{0%%,100%%{opacity:1}50%%{opacity:.35}}}" % "".join(".t%d{animation-delay:%.1fs}" % (i + 1, i * 0.8) for i in range(len(targets))))
+    out = [panel(H), eyebrow("SECURITY")]
+    out.append(text(28, 64, "I ATTACK IT FIRST.", 22, INK, 800, extra='letter-spacing="-0.2"'))
+    out.append(text(28, 85, "A hidden button is not a permission.", 12.5, SOFT))
+    for i, t in enumerate(targets):
+        r, c = divmod(i, cols)
+        x, y = x0 + c * (tw + gap), y0 + r * (th + gap)
+        out.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" rx="12" fill="%s" stroke="%s"/>' % (x, y, tw, th, CARD, LINE))
+        out.append('<g class="t t%d">%s</g>' % (i + 1, glyph("target", x + 16, y + 19, 28, PINK, 1.5)))
+        out.append(text("%.1f" % (x + 58), y + 29, t["name"], 13, INK, 800, extra='letter-spacing="0.5"'))
+        out.append(text("%.1f" % (x + 58), y + 47, t["line"], 11.5, SOFT))
+    out.append(text(x0, chips_y + 14.5, "WEAPONS", 10.5, DIM, 700, extra='letter-spacing="1.8"', mono=True))
+    tx = x0 + 76
+    for label in DATA["attack_tools"]:
+        w, markup = chip(tx, chips_y, label, PINK)
+        out.append(markup)
+        tx += w + 6
+    return svg(H, "\n".join(out), "Security targets: " + "; ".join("%s (%s)" % (t["name"].title(), t["line"]) for t in targets)
+               + ". Tools: " + ", ".join(DATA["attack_tools"]) + ".", style)
+
+
+# ------------------------------------------------------------------------ load
+def load():
+    m = DATA["load_test"]
+    gap, x0, y0 = 14, 28, 104
+    tw, th = (W - 2 * x0 - gap * (len(m) - 1)) / len(m), 78
+    bar_y = y0 + th + 40
+    H = bar_y + 14 + 44 + 22 + 26
+    out = [panel(H), eyebrow("PERFORMANCE")]
+    out.append(text(28, 64, "P95 OR IT'S A GUESS.", 22, INK, 800, extra='letter-spacing="-0.2"'))
+    out.append(text(28, 85, "The load test that ships in my public framework. A slow build fails like a broken one.", 12.5, SOFT))
+    for i, item in enumerate(m):
+        x = x0 + i * (tw + gap)
+        out.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" rx="12" fill="%s" stroke="%s"/>' % (x, y0, tw, th, CARD, LINE))
+        out.append(text("%.1f" % (x + 18), y0 + 40, item["value"], 28, AMBER, 800, extra='letter-spacing="-0.6"'))
+        out.append(text("%.1f" % (x + 18), y0 + 61, item["label"], 12, SOFT))
+    # a schematic of the gate, not a measurement: where the build passes and where it fails
+    bw = W - 2 * x0
+    cut = x0 + bw * 0.62
+    out.append(text(x0, bar_y - 10, "BUILD PASSES", 10.5, LIME, 700, extra='letter-spacing="1.8"', mono=True))
+    out.append(text(W - x0, bar_y - 10, "BUILD FAILS", 10.5, PINK, 700, anchor="end", extra='letter-spacing="1.8"', mono=True))
+    out.append('<rect x="%d" y="%d" width="%.1f" height="14" rx="7" fill="%s" fill-opacity="0.85"/>' % (x0, bar_y, cut - x0 - 3, LIME))
+    out.append('<rect x="%.1f" y="%d" width="%.1f" height="14" rx="7" fill="%s" fill-opacity="0.85"/>' % (cut + 3, bar_y, x0 + bw - cut - 3, PINK))
+    out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s" stroke-width="2"/>' % (cut, bar_y - 8, cut, bar_y + 22, INK))
+    out.append(text(cut, bar_y + 38, "p95 limit", 11.5, INK, 700, anchor="middle"))
+    chips_y = bar_y + 14 + 44
+    out.append(text(x0, chips_y + 14.5, "WEAPONS", 10.5, DIM, 700, extra='letter-spacing="1.8"', mono=True))
+    tx = x0 + 76
+    for label in DATA["load_tools"]:
+        w, markup = chip(tx, chips_y, label, AMBER)
+        out.append(markup)
+        tx += w + 6
+    return svg(H, "\n".join(out), "Performance. The load test in my public framework: " + ", ".join("%s %s" % (i["value"], i["label"]) for i in m)
+               + ". The build fails when the p95 limit is missed. Tools: " + ", ".join(DATA["load_tools"]) + ".")
 
 
 # -------------------------------------------------------------------- pipeline
@@ -219,15 +364,15 @@ def rca():
 def tests():
     suites, areas = DATA["suites"], DATA["areas"]
     total = sum(sum(s["counts"]) for s in suites)
-    H = 368
+    H = 418
     left, right, top = 176, 60, 152
     plot_w = W - left - right
     axis_max = 60
     px = plot_w / axis_max
     row_h, bar_h = 54, 22
-    out = [panel(H), eyebrow("LIVE FIRE")]
-    out.append(text(28, 64, "%d TESTS AIMED AT THREE LIVE PRODUCTS" % total, 20, INK, 800, extra='letter-spacing="-0.2"'))
-    out.append(text(28, 85, "Automated Playwright tests by suite and area, grouped by the spec file they live in", 12.5, SOFT))
+    out = [panel(H), eyebrow("PUBLIC PROOF")]
+    out.append(text(28, 64, "%d OF THEM ARE PUBLIC. RUN THEM." % total, 20, INK, 800, extra='letter-spacing="-0.2"'))
+    out.append(text(28, 85, "Three open suites against three live products, by area", 12.5, SOFT))
     lx = 28
     for i, a in enumerate(areas):
         out.append('<rect x="%.1f" y="106" width="12" height="12" rx="3" fill="%s"/>' % (lx, SERIES[i]))
@@ -257,41 +402,30 @@ def tests():
                 out.append(text(x + w / 2, y + 15.5, str(c), 11.5, "#ffffff", 700, anchor="middle"))
             x += c * px
         out.append(text(x + 8, y + 15.5, str(sum(s["counts"])), 13, INK, 800))
-    return svg(H, "\n".join(out), "Stacked bar chart: automated tests by suite and area, %d in total" % total)
+    run = DATA["last_run"]
+    passed, skipped, failed = (sum(r[i] for r in run["suites"]) for i in (1, 2, 3))
+    py = base_y + 56
+    out.append('<line x1="28" y1="%d" x2="%d" y2="%d" stroke="%s"/>' % (py - 12, W - 28, py - 12, LINE))
+    out.append(text(28, py + 15, "LAST LIVE RUN", 10.5, DIM, 700, extra='letter-spacing="1.8"', mono=True))
+    tx = 152
+    for label, colour in (("%d PASSED" % passed, LIME), ("%d SKIPPED" % skipped, AMBER), ("%d FAILED" % failed, PINK)):
+        w, markup = chip(tx, py, label, colour)
+        out.append(markup)
+        tx += w + 6
+    out.append(text(W - 28, py + 14.5, run["date"], 12, SOFT, anchor="end"))
+    return svg(H, "\n".join(out), "Stacked bar chart: automated tests in three public suites by area, %d in total. Last live run on %s: %d passed, %d skipped, %d failed." % (total, run["date"], passed, skipped, failed))
 
-
-# ------------------------------------------------------- bars: code by language
-def languages():
-    langs = DATA["languages"]
-    total = sum(b for _, b in langs)
-    shown = [(n, b) for n, b in langs if b / total >= 0.005]
-    rest = [(n, b) for n, b in langs if b / total < 0.005]
-    row_h, bar_h, top, left, right = 38, 20, 112, 136, 84
-    H = top + row_h * len(shown) + (40 if rest else 22)
-    plot_w = W - left - right
-    biggest = max(b for _, b in shown)
-    out = [panel(H), eyebrow("SOURCE")]
-    out.append(text(28, 64, "WHAT THE CODE IS WRITTEN IN", 20, INK, 800, extra='letter-spacing="-0.2"'))
-    out.append(text(28, 85, "Share of bytes across my %d public repositories, as GitHub counts them" % DATA["repo_count"], 12.5, SOFT))
-    for r, (name, b) in enumerate(shown):
-        y = top + r * row_h
-        w = max(3, plot_w * b / biggest)
-        out.append(text(28, y + 14.5, name, 13, INK, 600))
-        out.append(right_rounded(left, y, w, bar_h, 4, SERIES[0]))
-        out.append(text(left + w + 8, y + 14.5, "%.1f%%" % (100 * b / total), 12.5, INK, 700))
-    if rest:
-        names = " and ".join(n for n, _ in rest)
-        out.append(text(28, top + row_h * len(shown) + 14, "%s together make up under 0.5%% and are not drawn." % names, 11.5, SOFT))
-    return svg(H, "\n".join(out), "Bar chart: code by language. " + ", ".join("%s %.1f%%" % (n, 100 * b / total) for n, b in shown))
 
 
 files = {
     "hero.svg": hero(),
-    "scoreboard.svg": scoreboard(),
+    "stats.svg": stats(),
+    "arsenal.svg": arsenal(),
     "pipeline.svg": pipeline(),
     "rca.svg": rca(),
+    "security.svg": security(),
+    "load.svg": load(),
     "tests.svg": tests(),
-    "languages.svg": languages(),
 }
 for name, content in files.items():
     open("%s/%s" % (OUT, name), "w", encoding="utf-8").write(content)

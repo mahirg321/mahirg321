@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 328" width="880" height="328" role="img" aria-label="Performance. The load test in my public framework: 100 uploads in one run, 10 at the same time, 0 failures allowed, &lt; 2,000 ms p95 limit by default. The build fails when the p95 limit is missed. Tools: k6, JMeter, Grafana, p95 budgets in the suite.">
+<title>Performance. The load test in my public framework: 100 uploads in one run, 10 at the same time, 0 failures allowed, &lt; 2,000 ms p95 limit by default. The build fails when the p95 limit is missed. Tools: k6, JMeter, Grafana, p95 budgets in the suite.</title>
+<defs></defs>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}.m{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style>
+<rect x="0.5" y="0.5" width="879" height="327" rx="14" fill="#0b1220" stroke="#1d2a45"/>
+<text class="m" x="28" y="34" font-size="11" font-weight="700" fill="#22e3ff" text-anchor="start" letter-spacing="2.2">PERFORMANCE</text>
+<text x="28" y="64" font-size="22" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="-0.2">P95 OR IT&#x27;S A GUESS.</text>
+<text x="28" y="85" font-size="12.5" font-weight="400" fill="#93a4c3" text-anchor="start">The load test that ships in my public framework. A slow build fails like a broken one.</text>
+<rect x="28.0" y="104" width="195.5" height="78" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<text x="46.0" y="144" font-size="28" font-weight="800" fill="#ffb224" text-anchor="start" letter-spacing="-0.6">100</text>
+<text x="46.0" y="165" font-size="12" font-weight="400" fill="#93a4c3" text-anchor="start">uploads in one run</text>
+<rect x="237.5" y="104" width="195.5" height="78" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<text x="255.5" y="144" font-size="28" font-weight="800" fill="#ffb224" text-anchor="start" letter-spacing="-0.6">10</text>
+<text x="255.5" y="165" font-size="12" font-weight="400" fill="#93a4c3" text-anchor="start">at the same time</text>
+<rect x="447.0" y="104" width="195.5" height="78" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<text x="465.0" y="144" font-size="28" font-weight="800" fill="#ffb224" text-anchor="start" letter-spacing="-0.6">0</text>
+<text x="465.0" y="165" font-size="12" font-weight="400" fill="#93a4c3" text-anchor="start">failures allowed</text>
+<rect x="656.5" y="104" width="195.5" height="78" rx="12" fill="#101a2e" stroke="#1d2a45"/>
+<text x="674.5" y="144" font-size="28" font-weight="800" fill="#ffb224" text-anchor="start" letter-spacing="-0.6">&lt; 2,000 ms</text>
+<text x="674.5" y="165" font-size="12" font-weight="400" fill="#93a4c3" text-anchor="start">p95 limit by default</text>
+<text class="m" x="28" y="212" font-size="10.5" font-weight="700" fill="#b6ff3c" text-anchor="start" letter-spacing="1.8">BUILD PASSES</text>
+<text class="m" x="852" y="212" font-size="10.5" font-weight="700" fill="#ff4fa3" text-anchor="end" letter-spacing="1.8">BUILD FAILS</text>
+<rect x="28" y="222" width="507.9" height="14" rx="7" fill="#b6ff3c" fill-opacity="0.85"/>
+<rect x="541.9" y="222" width="310.1" height="14" rx="7" fill="#ff4fa3" fill-opacity="0.85"/>
+<line x1="538.9" y1="214" x2="538.9" y2="244" stroke="#eaf2ff" stroke-width="2"/>
+<text x="538.88" y="260" font-size="11.5" font-weight="700" fill="#eaf2ff" text-anchor="middle">p95 limit</text>
+<text class="m" x="28" y="294.5" font-size="10.5" font-weight="700" fill="#5d6f90" text-anchor="start" letter-spacing="1.8">WEAPONS</text>
+<rect x="104.0" y="280.0" width="28.8" height="20" rx="5" fill="#ffb224" fill-opacity="0.08" stroke="#ffb224" stroke-opacity="0.55"/><text class="m" x="112.0" y="293.8" font-size="10.5" font-weight="500" fill="#eaf2ff" text-anchor="start">k6</text>
+<rect x="138.8" y="280.0" width="54.4" height="20" rx="5" fill="#ffb224" fill-opacity="0.08" stroke="#ffb224" stroke-opacity="0.55"/><text class="m" x="146.8" y="293.8" font-size="10.5" font-weight="500" fill="#eaf2ff" text-anchor="start">JMeter</text>
+<rect x="199.2" y="280.0" width="60.8" height="20" rx="5" fill="#ffb224" fill-opacity="0.08" stroke="#ffb224" stroke-opacity="0.55"/><text class="m" x="207.2" y="293.8" font-size="10.5" font-weight="500" fill="#eaf2ff" text-anchor="start">Grafana</text>
+<rect x="266.1" y="280.0" width="169.7" height="20" rx="5" fill="#ffb224" fill-opacity="0.08" stroke="#ffb224" stroke-opacity="0.55"/><text class="m" x="274.1" y="293.8" font-size="10.5" font-weight="500" fill="#eaf2ff" text-anchor="start">p95 budgets in the suite</text>
+</svg>
