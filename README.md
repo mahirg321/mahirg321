@@ -191,7 +191,7 @@ and raises the change for review. The guardrails matter more than the repair:
 | Product stack I test | React, TypeScript, Vite, React Query, Supabase, LLM features on the Anthropic and OpenAI APIs |
 
 <p align="center">
-  <img src="assets/languages.svg" width="100%" alt="Bar chart of code by language across my public repositories. TypeScript 64.5%, Python 17.1%, JavaScript 15.6%, Gherkin 2.7%.">
+  <img src="assets/languages.svg" width="100%" alt="Bar chart of code by language across my public repositories. TypeScript 63.5%, Python 18.5%, JavaScript 15.3%, Gherkin 2.6%.">
 </p>
 
 ## 08 // The rules I hold a team to
