@@ -55,7 +55,7 @@
     ],
     [
       "Python",
-      89932
+      97660
     ],
     [
       "JavaScript",
@@ -76,31 +76,188 @@
   ],
   "tiles": [
     {
-      "value": "8+",
-      "label": [
-        "years in",
-        "quality engineering"
-      ]
-    },
-    {
-      "value": "15+",
-      "label": [
-        "AI SaaS products",
-        "led as Head of QA"
-      ]
-    },
-    {
       "value": "147",
       "label": [
-        "automated tests in",
-        "three public product suites"
+        "automated tests aimed at",
+        "three live products"
       ]
     },
     {
-      "value": "4,100+",
+      "value": "135",
       "label": [
-        "hours on Upwork,",
-        "100% Job Success"
+        "passed on the last live run,",
+        "24 December 2026"
+      ]
+    },
+    {
+      "value": "0",
+      "label": [
+        "failed. 12 skipped, and",
+        "each one says why"
+      ]
+    },
+    {
+      "value": "3/3",
+      "label": [
+        "live sites where the first",
+        "run caught a real change"
+      ]
+    }
+  ],
+  "hero_tags": [
+    "ROOT CAUSE",
+    "REVERSE ENGINEERING",
+    "SECURITY",
+    "PERFORMANCE",
+    "AUTOMATION",
+    "CI GATES"
+  ],
+  "last_run": {
+    "date": "24 December 2026",
+    "suites": [
+      [
+        "Mani AI",
+        50,
+        2,
+        0
+      ],
+      [
+        "Launched",
+        46,
+        5,
+        0
+      ],
+      [
+        "FairStack",
+        39,
+        5,
+        0
+      ]
+    ]
+  },
+  "gates": [
+    {
+      "name": "RECON",
+      "line": "Reverse engineer it before I test it",
+      "tools": [
+        "Chrome DevTools",
+        "Postman",
+        "Playwright Trace",
+        "HAR captures"
+      ]
+    },
+    {
+      "name": "CODE CHECK",
+      "line": "Static analysis before a human reviews",
+      "tools": [
+        "SonarQube",
+        "ESLint",
+        "TypeScript strict"
+      ]
+    },
+    {
+      "name": "API",
+      "line": "Contracts, auth and bad input",
+      "tools": [
+        "Playwright API",
+        "Postman",
+        "pytest",
+        "Schema checks"
+      ]
+    },
+    {
+      "name": "DATA",
+      "line": "Read the row back. Trust nothing.",
+      "tools": [
+        "PostgreSQL",
+        "Supabase",
+        "MySQL",
+        "SQL"
+      ]
+    },
+    {
+      "name": "WEB",
+      "line": "Real browsers, real user flows",
+      "tools": [
+        "Playwright",
+        "Selenium",
+        "Cypress",
+        "axe-core"
+      ]
+    },
+    {
+      "name": "MOBILE",
+      "line": "Real devices, bad networks",
+      "tools": [
+        "Appium",
+        "BrowserStack",
+        "iOS + Android"
+      ]
+    },
+    {
+      "name": "LOAD",
+      "line": "p95 or it is a guess",
+      "tools": [
+        "k6",
+        "JMeter",
+        "Grafana",
+        "p95 budgets"
+      ]
+    },
+    {
+      "name": "SECURITY",
+      "line": "Attack it before they do",
+      "tools": [
+        "Burp Suite",
+        "OWASP ZAP",
+        "OWASP Top 10"
+      ]
+    },
+    {
+      "name": "SHIP GATE",
+      "line": "Red means the release stops",
+      "tools": [
+        "GitHub Actions",
+        "Docker",
+        "Allure",
+        "Slack"
+      ]
+    }
+  ],
+  "rca_steps": [
+    {
+      "name": "SYMPTOM",
+      "lines": [
+        "What everyone",
+        "already sees"
+      ]
+    },
+    {
+      "name": "REPRODUCE",
+      "lines": [
+        "The smallest case",
+        "that still fails"
+      ]
+    },
+    {
+      "name": "ISOLATE",
+      "lines": [
+        "UI, API, data",
+        "or infrastructure?"
+      ]
+    },
+    {
+      "name": "ROOT CAUSE",
+      "lines": [
+        "The line, the query",
+        "or the setting"
+      ]
+    },
+    {
+      "name": "GUARD",
+      "lines": [
+        "A test that fails",
+        "if it ever returns"
       ]
     }
   ]

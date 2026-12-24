@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img" aria-label="Root cause analysis in five steps: Symptom (What everyone already sees), Reproduce (The smallest case that still fails), Isolate (UI, API, data or infrastructure?), Root Cause (The line, the query or the setting), Guard (A test that fails if it ever returns)">
+<title>Root cause analysis in five steps: Symptom (What everyone already sees), Reproduce (The smallest case that still fails), Isolate (UI, API, data or infrastructure?), Root Cause (The line, the query or the setting), Guard (A test that fails if it ever returns)</title>
+<defs></defs>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}.m{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}@media (prefers-reduced-motion: no-preference){.g{animation:hold 2.6s ease-in-out infinite}@keyframes hold{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}}</style>
+<rect x="0.5" y="0.5" width="879" height="329" rx="14" fill="#0b1220" stroke="#1d2a45"/>
+<text class="m" x="28" y="34" font-size="11" font-weight="700" fill="#22e3ff" text-anchor="start" letter-spacing="2.2">ROOT CAUSE ANALYSIS</text>
+<text x="28" y="64" font-size="22" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="-0.2">ROOT CAUSE OR IT DIDN&#x27;T HAPPEN.</text>
+<text x="28" y="85" font-size="12.5" font-weight="400" fill="#93a4c3" text-anchor="start">Five steps down, every time. A bug is not closed until the last one exists.</text>
+<text x="852" y="128" font-size="14" font-weight="500" fill="#93a4c3" text-anchor="end">Most bug reports stop at step 1.</text>
+<text x="852" y="150" font-size="14" font-weight="800" fill="#eaf2ff" text-anchor="end">Mine end at step 5.</text>
+<polyline points="107.0,142.0 273.0,172.0 439.0,202.0 605.0,232.0 771.0,262.0" fill="none" stroke="#5d6f90" stroke-width="1.5" stroke-dasharray="3 5"/>
+<rect x="28" y="104" width="158" height="76" rx="10" fill="#101a2e" stroke="#1d2a45" stroke-width="1"/>
+<text class="m" x="42" y="129" font-size="12.5" font-weight="700" fill="#22e3ff" text-anchor="start">1</text>
+<text x="58" y="129.5" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.6">SYMPTOM</text>
+<text x="42" y="150" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">What everyone</text>
+<text x="42" y="166" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">already sees</text>
+<rect x="194" y="134" width="158" height="76" rx="10" fill="#101a2e" stroke="#1d2a45" stroke-width="1"/>
+<text class="m" x="208" y="159" font-size="12.5" font-weight="700" fill="#22e3ff" text-anchor="start">2</text>
+<text x="224" y="159.5" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.6">REPRODUCE</text>
+<text x="208" y="180" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">The smallest case</text>
+<text x="208" y="196" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">that still fails</text>
+<rect x="360" y="164" width="158" height="76" rx="10" fill="#101a2e" stroke="#1d2a45" stroke-width="1"/>
+<text class="m" x="374" y="189" font-size="12.5" font-weight="700" fill="#22e3ff" text-anchor="start">3</text>
+<text x="390" y="189.5" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.6">ISOLATE</text>
+<text x="374" y="210" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">UI, API, data</text>
+<text x="374" y="226" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">or infrastructure?</text>
+<rect x="526" y="194" width="158" height="76" rx="10" fill="#101a2e" stroke="#ff4fa3" stroke-width="1.8"/>
+<text class="m" x="540" y="219" font-size="12.5" font-weight="700" fill="#ff4fa3" text-anchor="start">4</text>
+<text x="556" y="219.5" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.6">ROOT CAUSE</text>
+<text x="540" y="240" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">The line, the query</text>
+<text x="540" y="256" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">or the setting</text>
+<rect class="g" x="692" y="224" width="158" height="76" rx="10" fill="#101a2e" stroke="#b6ff3c" stroke-width="1.8"/>
+<text class="m" x="706" y="249" font-size="12.5" font-weight="700" fill="#b6ff3c" text-anchor="start">5</text>
+<text x="722" y="249.5" font-size="13" font-weight="800" fill="#eaf2ff" text-anchor="start" letter-spacing="0.6">GUARD</text>
+<text x="706" y="270" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">A test that fails</text>
+<text x="706" y="286" font-size="11.5" font-weight="400" fill="#93a4c3" text-anchor="start">if it ever returns</text>
+<text class="m" x="28" y="308" font-size="10" font-weight="700" fill="#5d6f90" text-anchor="start" letter-spacing="1.8">SURFACE</text>
+<path d="M92 304 h78 m-6 -4 l6 4 l-6 4" fill="none" stroke="#5d6f90" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="m" x="180" y="308" font-size="10" font-weight="700" fill="#5d6f90" text-anchor="start" letter-spacing="1.8">ROOT</text>
+</svg>
