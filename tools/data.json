@@ -208,38 +208,23 @@
     {
       "value": "2,937+",
       "label": "AUTOMATED TESTS",
-      "glyph": "flask"
+      "glyph": "flask",
+      "motif": "checks"
     },
     {
       "value": "4,396+",
       "label": "COMMITS",
-      "glyph": "commit"
+      "glyph": "commit",
+      "motif": "history"
     },
     {
       "value": "1,149+",
       "label": "PULL REQUESTS",
-      "glyph": "pr"
+      "glyph": "pr",
+      "motif": "merge"
     }
   ],
   "counters_note": "Career totals across client work. Most of that code is private. The public slice is further down.",
-  "facts": [
-    {
-      "value": "8+",
-      "label": "years in QA"
-    },
-    {
-      "value": "15+",
-      "label": "AI SaaS products"
-    },
-    {
-      "value": "9",
-      "label": "gates per release"
-    },
-    {
-      "value": "3",
-      "label": "live products, open suites"
-    }
-  ],
   "arsenal": [
     {
       "label": "LANGUAGES + AUTOMATION",
@@ -366,5 +351,92 @@
     "zap": "#4d9fe6",
     "sonarqubeserver": "#4e9bcd",
     "python": "#5a9fd4"
+  },
+  "experience": [
+    {
+      "value": "9+",
+      "label": [
+        "YEARS",
+        "IN QA"
+      ]
+    },
+    {
+      "value": "15+",
+      "label": [
+        "AI SAAS",
+        "PRODUCTS"
+      ]
+    }
+  ],
+  "upwork": {
+    "badge": "TOP RATED PLUS",
+    "success": "100%",
+    "hours": "4,100+"
+  },
+  "leadership": {
+    "eyebrow": "LEADERSHIP",
+    "title": "90 ENGINEERS. ONE STANDARD.",
+    "sub": "I set up the QA function from scratch: the strategy, the process and the team.",
+    "team": 90,
+    "team_label": [
+      "QA ENGINEERS",
+      "IN THE TEAM I LED"
+    ],
+    "pillars": [
+      {
+        "glyph": "flag",
+        "title": "QA TEAMS FROM SCRATCH",
+        "line": "Strategy and setup from zero"
+      },
+      {
+        "glyph": "flow",
+        "title": "STANDARD PROCESSES",
+        "line": "One way of working, every team"
+      },
+      {
+        "glyph": "checklist",
+        "title": "STANDARD METHODOLOGIES",
+        "line": "Set once, followed by everyone"
+      },
+      {
+        "glyph": "compare",
+        "title": "COMPETITIVE ANALYSIS",
+        "line": "What rivals do better, and why"
+      }
+    ],
+    "domains": [
+      {
+        "glyph": "spark",
+        "name": "AI SaaS"
+      },
+      {
+        "glyph": "chain",
+        "name": "Blockchain"
+      },
+      {
+        "glyph": "chipset",
+        "name": "IoT"
+      },
+      {
+        "glyph": "camera",
+        "name": "VSaaS"
+      },
+      {
+        "glyph": "network",
+        "name": "Networking"
+      },
+      {
+        "glyph": "card",
+        "name": "Fintech"
+      },
+      {
+        "glyph": "pulse",
+        "name": "Healthcare"
+      },
+      {
+        "glyph": "package",
+        "name": "SDKs"
+      }
+    ]
   }
 }

@@ -1,11 +1,19 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Mahir Galoriya, Lead QA Engineer. I break systems before production does. Developer turned system breaker: root cause analysis, reverse engineering, security and performance testing, automation and CI release gates.">
+  <img src="assets/hero.svg" width="100%" alt="Mahir Galoriya, Senior QA Engineer and QA lead. I break systems before production does. Developer turned system breaker: root cause analysis, reverse engineering, security and performance testing, automation and CI release gates.">
 </p>
 
 <h3 align="center">I don't test features. I take systems apart.</h3>
 
 <p align="center">
-  <img src="assets/stats.svg" width="100%" alt="2,937+ automated tests, 4,396+ commits and 1,149+ pull requests. Career totals across client work, most of it in private repositories. 8+ years in QA, 15+ AI SaaS products, 9 gates per release, 3 live products with open suites.">
+  <img src="assets/credentials.svg" width="100%" alt="Upwork: Top Rated Plus badge, 100% Job Success, 4,100+ hours worked. 9+ years in QA. 15+ AI SaaS products.">
+</p>
+
+<p align="center">
+  <img src="assets/stats.svg" width="100%" alt="2,937+ automated tests, 4,396+ commits and 1,149+ pull requests. Career totals across client work, most of it in private repositories.">
+</p>
+
+<p align="center">
+  <img src="assets/leadership.svg" width="100%" alt="90 engineers, one standard. I set up the QA function from scratch: the strategy, the process and the team. Led a team of 90 QA engineers. QA teams from scratch, standard processes, standard methodologies, competitive analysis. Domains: AI SaaS, blockchain, IoT, VSaaS, networking, fintech, healthcare, SDKs.">
 </p>
 
 <p align="center">
@@ -73,4 +81,4 @@ Rows one to five: [pytest-playwright-framework](https://github.com/mahirg321/pyt
 
 <h3 align="center">If it can break, I will find out how. Before your users do.</h3>
 
-<p align="center"><sub>Top Rated Plus on Upwork, 100% Job Success, 4,100+ hours. Brand icons from Simple Icons. Logos belong to their owners.</sub></p>
+<p align="center"><sub>Brand icons from Simple Icons. Logos belong to their owners.</sub></p>
