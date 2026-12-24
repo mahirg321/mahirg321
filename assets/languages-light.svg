@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 278" width="880" height="278" role="img" aria-label="Bar chart: code by language. TypeScript 65.4%, Python 16.0%, JavaScript 15.8%, Gherkin 2.7%">
+<title>Bar chart: code by language. TypeScript 65.4%, Python 16.0%, JavaScript 15.8%, Gherkin 2.7%</title>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}</style>
+<rect x="0.5" y="0.5" width="879" height="277" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="36" font-size="16" font-weight="600" fill="#191919" text-anchor="start">Code by language</text>
+<text x="24" y="57" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start">Share of bytes across my 7 public repositories, as GitHub counts them</text>
+<text x="24" y="100.5" font-size="13" font-weight="500" fill="#191919" text-anchor="start">TypeScript</text>
+<path d="M132.0 86.0 h660.0 a4.0 4.0 0 0 1 4.0 4.0 v12.0 a4.0 4.0 0 0 1 -4.0 4.0 h-660.0 z" fill="#257de0"/>
+<text x="804.0" y="100.5" font-size="12.5" font-weight="600" fill="#191919" text-anchor="start">65.4%</text>
+<text x="24" y="138.5" font-size="13" font-weight="500" fill="#191919" text-anchor="start">Python</text>
+<path d="M132.0 124.0 h158.1 a4.0 4.0 0 0 1 4.0 4.0 v12.0 a4.0 4.0 0 0 1 -4.0 4.0 h-158.1 z" fill="#257de0"/>
+<text x="302.12014541031715" y="138.5" font-size="12.5" font-weight="600" fill="#191919" text-anchor="start">16.0%</text>
+<text x="24" y="176.5" font-size="13" font-weight="500" fill="#191919" text-anchor="start">JavaScript</text>
+<path d="M132.0 162.0 h156.6 a4.0 4.0 0 0 1 4.0 4.0 v12.0 a4.0 4.0 0 0 1 -4.0 4.0 h-156.6 z" fill="#257de0"/>
+<text x="300.64734197216137" y="176.5" font-size="12.5" font-weight="600" fill="#191919" text-anchor="start">15.8%</text>
+<text x="24" y="214.5" font-size="13" font-weight="500" fill="#191919" text-anchor="start">Gherkin</text>
+<path d="M132.0 200.0 h23.3 a4.0 4.0 0 0 1 4.0 4.0 v12.0 a4.0 4.0 0 0 1 -4.0 4.0 h-23.3 z" fill="#257de0"/>
+<text x="167.33970250069908" y="214.5" font-size="12.5" font-weight="600" fill="#191919" text-anchor="start">2.7%</text>
+<text x="24" y="252" font-size="11.5" font-weight="400" fill="#666666" text-anchor="start">HTML and CSS together make up under 0.5% and are not drawn.</text>
+</svg>
